@@ -339,3 +339,19 @@ body {
   font-size: 16px;
   margin: 6px 0;
 }
+
+/* Cartel de descanso sobre el escenario */
+.rest-banner {
+  align-self: center;
+  background: rgba(44, 62, 80, 0.9);
+  color: #f1c40f;
+  border: 2px solid #f1c40f;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+.rest-banner.hidden {
+  display: none;
+}

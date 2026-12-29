@@ -40,6 +40,7 @@
     <!-- Escenario Principal (La Base) -->
     <section id="ui-screen" class="screen-area base-1">
       <div id="ui-base-badge" class="base-badge">Base Nv.1: Campamento</div>
+      <div id="ui-rest-banner" class="rest-banner hidden">💤 Descansando... 00:00</div>
       <div class="pet-stage">
         <div id="ui-pet-sprite" class="pet-sprite" title="Toca para acariciar">🌱</div>
         <div id="ui-pet-label" class="pet-label">Sprout • Bebé</div>
@@ -70,8 +71,8 @@
       <div class="btn-grid">
         <button id="btn-mg-berries" class="gba-btn">🍓 Lluvia Bayas<br><small>(SPD • -15⚡)</small></button>
         <button id="btn-mg-log" class="gba-btn">🪵 Golpe Tronco<br><small>(ATK • -15⚡)</small></button>
-        <button class="gba-btn" disabled style="opacity:0.55;">🪨 Guardia Rocas<br><small>(Próximamente)</small></button>
-        <button class="gba-btn" disabled style="opacity:0.55;">🫧 Baño y Cepillo<br><small>(Próximamente)</small></button>
+        <button id="btn-mg-rocks" class="gba-btn">🪨 Guardia Rocas<br><small>(DEF • -15⚡)</small></button>
+        <button id="btn-mg-bath" class="gba-btn">🫧 Baño y Cepillo<br><small>(Felicidad • Gratis)</small></button>
       </div>
     </section>
 
@@ -134,6 +135,18 @@
         <canvas id="mg-canvas" width="300" height="320"></canvas>
         <p id="mg-hint" class="mg-hint"></p>
         <button id="btn-mg-close" class="gba-btn danger full">Salir</button>
+      </div>
+    </div>
+
+    <!-- Modal de Descanso -->
+    <div id="rest-modal" class="mg-modal hidden">
+      <div class="mg-box">
+        <div class="mg-header" style="justify-content:center;">💤 Elegir Descanso</div>
+        <p class="mg-hint">Mientras descansa no podrás interactuar, pero el hambre bajará mucho más lento.</p>
+        <button id="btn-rest-3" class="gba-btn full">Siesta corta (3 min • +5%)</button>
+        <button id="btn-rest-10" class="gba-btn full">Descanso medio (10 min • +25%)</button>
+        <button id="btn-rest-30" class="gba-btn success full">Sueño profundo (30 min • +100%)</button>
+        <button id="btn-rest-cancel" class="gba-btn danger full">Cancelar</button>
       </div>
     </div>
 

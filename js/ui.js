@@ -1,5 +1,5 @@
 // ==========================================
-// INTERFAZ Y EVENTOS (v1.1.0)
+// INTERFAZ Y EVENTOS (v1.2.0)
 // ==========================================
 
 function setDialog(msg) {
@@ -9,6 +9,7 @@ function setDialog(msg) {
 function renderUI() {
   const evo = EVOLUTIONS[state.species] || EVOLUTIONS.sprout;
   const base = BASES[state.baseLevel] || BASES[1];
+  const resting = isResting();
 
   // Barra superior
   document.getElementById("ui-name-lvl").textContent = `${evo.name.toUpperCase()} Lv.${state.level}`;
@@ -28,8 +29,25 @@ function renderUI() {
   const screen = document.getElementById("ui-screen");
   screen.className = `screen-area base-${state.baseLevel}`;
   document.getElementById("ui-base-badge").textContent = `Base Nv.${state.baseLevel}: ${base.name}`;
-  document.getElementById("ui-pet-sprite").textContent = evo.emoji;
-  document.getElementById("ui-pet-label").textContent = `${evo.name} • ${evo.stage}`;
+  document.getElementById("ui-pet-sprite").textContent = resting ? "💤" : evo.emoji;
+  document.getElementById("ui-pet-label").textContent = resting
+    ? `${evo.name} • Durmiendo`
+    : `${evo.name} • ${evo.stage}`;
+
+  // Cartel de descanso
+  const restBanner = document.getElementById("ui-rest-banner");
+  if (restBanner) {
+    if (resting) {
+      restBanner.classList.remove("hidden");
+      restBanner.textContent = `💤 Descansando... ${formatMs(state.restEndTime - Date.now())}`;
+    } else {
+      restBanner.classList.add("hidden");
+    }
+  }
+
+  // Actualizar etiqueta de precio de baya
+  const buyBerryBtn = document.getElementById("btn-buy-berry");
+  if (buyBerryBtn) buyBerryBtn.textContent = "🛒 Baya (5🪙)";
 
   // Pestaña Stats
   document.getElementById("stat-lvl").textContent = state.level;
@@ -71,6 +89,20 @@ document.addEventListener("DOMContentLoaded", () => {
   loadGame();
   renderUI();
 
+  // Reloj cada segundo para el contador de descanso y despertar automático
+  setInterval(() => {
+    const wokeMsg = checkRestFinished();
+    if (wokeMsg) {
+      setDialog(wokeMsg);
+      renderUI();
+    } else if (isResting()) {
+      const restBanner = document.getElementById("ui-rest-banner");
+      if (restBanner) {
+        restBanner.textContent = `💤 Descansando... ${formatMs(state.restEndTime - Date.now())}`;
+      }
+    }
+  }, 1000);
+
   // Cambio de pestañas
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -95,13 +127,37 @@ document.addEventListener("DOMContentLoaded", () => {
     setDialog(actionPet());
     renderUI();
   });
-  document.getElementById("btn-rest")?.addEventListener("click", () => {
-    setDialog(actionRest());
-    renderUI();
-  });
   document.getElementById("btn-buy-berry")?.addEventListener("click", () => {
     setDialog(actionBuyBerry());
     renderUI();
+  });
+
+  // Modal de Descanso (3, 10 y 30 minutos)
+  const restModal = document.getElementById("rest-modal");
+  document.getElementById("btn-rest")?.addEventListener("click", () => {
+    if (isResting()) {
+      setDialog(`Ya está descansando. Faltan ${formatMs(state.restEndTime - Date.now())}.`);
+      return;
+    }
+    restModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-rest-3")?.addEventListener("click", () => {
+    restModal.classList.add("hidden");
+    setDialog(startRest(3, 5));
+    renderUI();
+  });
+  document.getElementById("btn-rest-10")?.addEventListener("click", () => {
+    restModal.classList.add("hidden");
+    setDialog(startRest(10, 25));
+    renderUI();
+  });
+  document.getElementById("btn-rest-30")?.addEventListener("click", () => {
+    restModal.classList.add("hidden");
+    setDialog(startRest(30, 100));
+    renderUI();
+  });
+  document.getElementById("btn-rest-cancel")?.addEventListener("click", () => {
+    restModal.classList.add("hidden");
   });
 
   // Mejora de base
@@ -110,9 +166,11 @@ document.addEventListener("DOMContentLoaded", () => {
     renderUI();
   });
 
-  // Minijuegos
+  // Los 4 Minijuegos
   document.getElementById("btn-mg-berries")?.addEventListener("click", () => startMinigame("berries"));
   document.getElementById("btn-mg-log")?.addEventListener("click", () => startMinigame("log"));
+  document.getElementById("btn-mg-rocks")?.addEventListener("click", () => startMinigame("rocks"));
+  document.getElementById("btn-mg-bath")?.addEventListener("click", () => startMinigame("bath"));
   document.getElementById("btn-mg-close")?.addEventListener("click", () => finishMinigame(false));
 
   // Configuración: Backup, Test y Reinicio

@@ -1,12 +1,17 @@
 // ==========================================
-// DATOS GLOBALES Y CONFIGURACIÓN (v1.1.0)
+// DATOS GLOBALES Y CONFIGURACIÓN (v1.2.0)
 // ==========================================
 
-const APP_VERSION = "v1.1.0";
+const APP_VERSION = "v1.2.0";
 const CHANGELOG = [
+  "v1.2.0 (Balanceo de 4-5 semanas, descanso por tiempo real, cooldown en acariciar y minijuegos Guardia de Rocas y Baño)",
   "v1.1.0 (Minijuegos Lluvia de Bayas y Golpe al Tronco, subida de nivel y evolución automática)",
   "v1.0.0 (Iteración 1: núcleo de cuidado, barras de estado, base inicial, sistema de backup y perfil de test)"
 ];
+
+// Tiempos de espera (en milisegundos)
+const PET_COOLDOWN_MS = 10 * 60 * 1000;  // 10 minutos entre caricias
+const BATH_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutos entre baños
 
 // Datos de las 4 Bases y sus Buffs
 const BASES = {
@@ -73,12 +78,17 @@ const BOSSES = [
   { id: 6, name: "Coloso Ancestral",       zone: "Cráter Volcánico",   hp: 500, atk: 58, def: 46, spd: 48, rewardCoins: 700, rewardExp: 700 }
 ];
 
+// Fórmula de EXP necesaria para el siguiente nivel
+function calcExpNext(lvl) {
+  return Math.round(45 + lvl * 28 + Math.pow(lvl, 1.5) * 5);
+}
+
 // Estado Inicial (Partida Nueva)
 const NEW_GAME_STATE = {
   species: "sprout",
   level: 1,
   exp: 0,
-  expNext: 50,
+  expNext: calcExpNext(1),
   hp: 50,
   maxHp: 50,
   energy: 100,
@@ -87,10 +97,14 @@ const NEW_GAME_STATE = {
   atk: 5,
   def: 5,
   spd: 5,
-  coins: 20,
+  coins: 10,
   berries: 3,
   baseLevel: 1,
   bossesDefeated: 0,
+  restEndTime: 0,
+  restPct: 0,
+  lastPetTime: 0,
+  lastBathTime: 0,
   lastSaved: Date.now()
 };
 
@@ -99,7 +113,7 @@ const TEST_GAME_STATE = {
   species: "floracat",
   level: 24,
   exp: 120,
-  expNext: 280,
+  expNext: calcExpNext(24),
   hp: 115,
   maxHp: 130,
   energy: 85,
@@ -112,5 +126,9 @@ const TEST_GAME_STATE = {
   berries: 12,
   baseLevel: 2,
   bossesDefeated: 2,
+  restEndTime: 0,
+  restPct: 0,
+  lastPetTime: 0,
+  lastBathTime: 0,
   lastSaved: Date.now()
 };
