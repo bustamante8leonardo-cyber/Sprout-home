@@ -1,5 +1,5 @@
 // ==========================================
-// INTERFAZ Y EVENTOS (v1.0.0)
+// INTERFAZ Y EVENTOS (v1.1.0)
 // ==========================================
 
 function setDialog(msg) {
@@ -49,6 +49,7 @@ function renderUI() {
   const upgradeBtn = document.getElementById("btn-upgrade-base");
   if (nextBase) {
     upgradeCard.style.display = "block";
+    upgradeBtn.style.display = "block";
     document.getElementById("base-next-info").innerHTML =
       `<strong>Siguiente:</strong> ${nextBase.name}<br>` +
       `Requisito: Jefe ${nextBase.reqBoss} + ${nextBase.cost} 🪙<br>` +
@@ -76,47 +77,48 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      const target = document.getElementById(`tab-${btn.dataset.tab}`);
+      if (target) target.classList.add("active");
     });
   });
 
   // Acciones de cuidado
-  document.getElementById("btn-feed").addEventListener("click", () => {
+  document.getElementById("btn-feed")?.addEventListener("click", () => {
     setDialog(actionFeed());
     renderUI();
   });
-  document.getElementById("btn-pet").addEventListener("click", () => {
+  document.getElementById("btn-pet")?.addEventListener("click", () => {
     setDialog(actionPet());
     renderUI();
   });
-  document.getElementById("ui-pet-sprite").addEventListener("click", () => {
+  document.getElementById("ui-pet-sprite")?.addEventListener("click", () => {
     setDialog(actionPet());
     renderUI();
   });
-  document.getElementById("btn-rest").addEventListener("click", () => {
+  document.getElementById("btn-rest")?.addEventListener("click", () => {
     setDialog(actionRest());
     renderUI();
   });
-  document.getElementById("btn-buy-berry").addEventListener("click", () => {
+  document.getElementById("btn-buy-berry")?.addEventListener("click", () => {
     setDialog(actionBuyBerry());
     renderUI();
   });
 
   // Mejora de base
-  document.getElementById("btn-upgrade-base").addEventListener("click", () => {
+  document.getElementById("btn-upgrade-base")?.addEventListener("click", () => {
     setDialog(actionUpgradeBase());
     renderUI();
   });
 
   // Minijuegos
-  document.getElementById("btn-mg-berries").addEventListener("click", () => startMinigame("berries"));
-  document.getElementById("btn-mg-log").addEventListener("click", () => startMinigame("log"));
-  document.getElementById("btn-mg-close").addEventListener("click", () => finishMinigame(false));
+  document.getElementById("btn-mg-berries")?.addEventListener("click", () => startMinigame("berries"));
+  document.getElementById("btn-mg-log")?.addEventListener("click", () => startMinigame("log"));
+  document.getElementById("btn-mg-close")?.addEventListener("click", () => finishMinigame(false));
 
   // Configuración: Backup, Test y Reinicio
   const backupBox = document.getElementById("backup-textarea");
 
-  document.getElementById("btn-export").addEventListener("click", () => {
+  document.getElementById("btn-export")?.addEventListener("click", () => {
     const code = exportBackupString();
     backupBox.value = code;
     backupBox.select();
@@ -124,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setDialog("Backup generado en el cuadro de texto. ¡Copialo para guardarlo!");
   });
 
-  document.getElementById("btn-import").addEventListener("click", () => {
+  document.getElementById("btn-import")?.addEventListener("click", () => {
     if (!backupBox.value.trim()) {
       setDialog("Pega un código de backup en el cuadro primero.");
       return;
@@ -134,12 +136,12 @@ document.addEventListener("DOMContentLoaded", () => {
     renderUI();
   });
 
-  document.getElementById("btn-load-test").addEventListener("click", () => {
+  document.getElementById("btn-load-test")?.addEventListener("click", () => {
     setDialog(loadTestProfile());
     renderUI();
   });
 
-  document.getElementById("btn-reset").addEventListener("click", () => {
+  document.getElementById("btn-reset")?.addEventListener("click", () => {
     if (confirm("¿Seguro que querés reiniciar toda la partida?")) {
       setDialog(resetGame());
       renderUI();

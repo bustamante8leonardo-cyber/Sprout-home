@@ -1,5 +1,5 @@
 // ==========================================
-// DATOS GLOBALES Y CONFIGURACIÓN (v1.0.0)
+// DATOS GLOBALES Y CONFIGURACIÓN (v1.1.0)
 // ==========================================
 
 const APP_VERSION = "v1.1.0";
@@ -65,12 +65,12 @@ const EVOLUTIONS = {
 
 // Los 6 Jefes (Sombra Púrpura creciente)
 const BOSSES = [
-  { id: 1, name: "Pequeña Sombra",        zone: "Claro del Bosque",   hp: 60,  atk: 8,  def: 4,  spd: 6,  rewardCoins: 40,  rewardExp: 50  },
-  { id: 2, name: "Sombra Creciente",      zone: "Cueva de Cristal",   hp: 110, atk: 14, def: 9,  spd: 11, rewardCoins: 90,  rewardExp: 110 },
-  { id: 3, name: "Sombra Acechante",      zone: "Pantano de Niebla",  hp: 180, atk: 22, def: 15, spd: 18, rewardCoins: 160, rewardExp: 190 },
-  { id: 4, name: "Sombra Titánica",       zone: "Ruinas Antiguas",    hp: 260, atk: 32, def: 24, spd: 26, rewardCoins: 260, rewardExp: 300 },
-  { id: 5, name: "Sombra de la Fortaleza",zone: "Patio del Castillo", hp: 360, atk: 44, def: 34, spd: 36, rewardCoins: 400, rewardExp: 450 },
-  { id: 6, name: "Coloso Ancestral",      zone: "Cráter Volcánico",   hp: 500, atk: 58, def: 46, spd: 48, rewardCoins: 700, rewardExp: 700 }
+  { id: 1, name: "Pequeña Sombra",         zone: "Claro del Bosque",   hp: 60,  atk: 8,  def: 4,  spd: 6,  rewardCoins: 40,  rewardExp: 50  },
+  { id: 2, name: "Sombra Creciente",       zone: "Cueva de Cristal",   hp: 110, atk: 14, def: 9,  spd: 11, rewardCoins: 90,  rewardExp: 110 },
+  { id: 3, name: "Sombra Acechante",       zone: "Pantano de Niebla",  hp: 180, atk: 22, def: 15, spd: 18, rewardCoins: 160, rewardExp: 190 },
+  { id: 4, name: "Sombra Titánica",        zone: "Ruinas Antiguas",    hp: 260, atk: 32, def: 24, spd: 26, rewardCoins: 260, rewardExp: 300 },
+  { id: 5, name: "Sombra de la Fortaleza", zone: "Patio del Castillo", hp: 360, atk: 44, def: 34, spd: 36, rewardCoins: 400, rewardExp: 450 },
+  { id: 6, name: "Coloso Ancestral",       zone: "Cráter Volcánico",   hp: 500, atk: 58, def: 46, spd: 48, rewardCoins: 700, rewardExp: 700 }
 ];
 
 // Estado Inicial (Partida Nueva)
@@ -94,7 +94,7 @@ const NEW_GAME_STATE = {
   lastSaved: Date.now()
 };
 
-// Perfil de TEST con progreso intermedio (para probar mecánicas rápido)
+// Perfil de TEST con progreso intermedio
 const TEST_GAME_STATE = {
   species: "floracat",
   level: 24,

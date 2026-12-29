@@ -1,5 +1,5 @@
 // ==========================================
-// LÓGICA PRINCIPAL Y GUARDADO (v1.0.0)
+// LÓGICA PRINCIPAL Y GUARDADO (v1.1.0)
 // ==========================================
 
 const SAVE_KEY = "sprout_home_save_v1";
@@ -162,13 +162,11 @@ function addExpAndCheckEvolution(expAmount) {
     }
 
     // Evolución Etapa 3 (Nivel 40)
-    if (state.level >= 40) {
+    if (state.level >= 40 && ["floracat", "rootort", "nightbud"].includes(state.species)) {
       if (state.species === "floracat") state.species = "feliflora";
       else if (state.species === "rootort") state.species = "terratank";
       else if (state.species === "nightbud") state.species = "umbralux";
-      if (["feliflora", "terratank", "umbralux"].includes(state.species)) {
-        extraMsg += ` ✨ ¡EVOLUCIÓN FINAL: ${EVOLUTIONS[state.species].name}!`;
-      }
+      extraMsg += ` ✨ ¡EVOLUCIÓN FINAL: ${EVOLUTIONS[state.species].name}!`;
     }
   }
 
@@ -197,7 +195,7 @@ function applyMinigameReward(statType, score, bonusBerries) {
   return `Entrenamiento listo: +${statGain} ${statType.toUpperCase()}, +${expGain} EXP, +${coinsGain} 🪙${berryTxt}.${evoMsg}`;
 }
 
-// Bajar ligeramente hambre y energía con el paso del tiempo (cada 60 seg)
+// Bajar ligeramente hambre y felicidad con el paso del tiempo (cada 60 seg)
 setInterval(() => {
   state.hunger = clamp(state.hunger - 1, 0, 100);
   if (state.hunger < 20) {
