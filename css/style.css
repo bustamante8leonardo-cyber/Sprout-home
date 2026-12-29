@@ -1,0 +1,293 @@
+/* Estilo GBA Retro para pantalla vertical */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --bg-shell: #2c3e50;
+  --screen-bg: #a8d5a2;
+  --panel-bg: #f4e4bc;
+  --panel-border: #6e5849;
+  --btn-bg: #e0f0fa;
+  --btn-border: #4a6b82;
+  --btn-active: #c2dff2;
+  --text-dark: #222831;
+  --accent-red: #d9534f;
+  --accent-green: #5cb85c;
+  --accent-blue: #337ab7;
+  --accent-gold: #f0ad4e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #1a252f;
+  font-family: 'VT323', monospace;
+  color: var(--text-dark);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background-color: var(--panel-bg);
+  display: flex;
+  flex-direction: column;
+  border-left: 4px solid #000;
+  border-right: 4px solid #000;
+  position: relative;
+}
+
+/* Barra superior de estado */
+.top-bar {
+  background-color: #34495e;
+  color: #fff;
+  padding: 10px 12px;
+  border-bottom: 4px solid #1a252f;
+  font-size: 16px;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.stat-mini {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 2px solid #5d758c;
+}
+
+.bars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bar-wrap {
+  font-size: 13px;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 10px;
+  background: #1a252f;
+  border: 2px solid #7f8c8d;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.bar-hp { background: var(--accent-red); }
+.bar-hunger { background: var(--accent-gold); }
+.bar-energy { background: var(--accent-blue); }
+
+/* Escenario principal (Base) */
+.screen-area {
+  flex: 1;
+  min-height: 280px;
+  background: linear-gradient(to bottom, #87ceeb 0%, #c8e6c9 55%, #7cb342 55%, #558b2f 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 4px solid var(--panel-border);
+  overflow: hidden;
+}
+
+/* Cambios visuales temporales por nivel de base */
+.screen-area.base-2 { background: linear-gradient(to bottom, #81d4fa 0%, #ffe0b2 55%, #689f38 55%, #33691e 100%); }
+.screen-area.base-3 { background: linear-gradient(to bottom, #4fc3f7 0%, #b3e5fc 50%, #43a047 50%, #1b5e20 100%); }
+.screen-area.base-4 { background: linear-gradient(to bottom, #ffd54f 0%, #fff9c4 48%, #2e7d32 48%, #1b5e20 100%); }
+
+.base-badge {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid var(--panel-border);
+  padding: 3px 8px;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.pet-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.pet-sprite {
+  font-size: 86px;
+  filter: drop-shadow(0 6px 0 rgba(0,0,0,0.25));
+  animation: bounce 1.8s infinite ease-in-out;
+  cursor: pointer;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.pet-label {
+  margin-top: 6px;
+  background: rgba(26, 37, 47, 0.85);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+/* Pestañas */
+.tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #d9c391;
+  border-bottom: 3px solid var(--panel-border);
+}
+
+.tab-btn {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  padding: 10px 4px;
+  border: none;
+  border-right: 2px solid var(--panel-border);
+  background: transparent;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.tab-btn:last-child { border-right: none; }
+
+.tab-btn.active {
+  background: var(--panel-bg);
+  font-weight: bold;
+  box-shadow: inset 0 3px 0 var(--accent-green);
+}
+
+/* Contenido de pestañas */
+.tab-content {
+  display: none;
+  padding: 12px;
+  background: var(--panel-bg);
+  min-height: 210px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.gba-btn {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  padding: 12px 8px;
+  background: var(--btn-bg);
+  border: 3px solid var(--btn-border);
+  border-radius: 6px;
+  color: var(--text-dark);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--btn-border);
+  text-align: center;
+}
+
+.gba-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--btn-border);
+  background: var(--btn-active);
+}
+
+.gba-btn.danger {
+  background: #f8d7da;
+  border-color: #a94442;
+  box-shadow: 0 3px 0 #a94442;
+}
+
+.gba-btn.success {
+  background: #d4edda;
+  border-color: #3c763d;
+  box-shadow: 0 3px 0 #3c763d;
+}
+
+.gba-btn.full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Cuadro de diálogo / log */
+.dialog-box {
+  background: #fff;
+  border: 4px solid #34495e;
+  border-radius: 6px;
+  margin: 0 12px 12px;
+  padding: 10px;
+  min-height: 62px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+/* Paneles de info */
+.info-card {
+  background: #fff9eb;
+  border: 2px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.backup-area {
+  width: 100%;
+  height: 64px;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 6px;
+  margin-top: 6px;
+  border: 2px solid var(--panel-border);
+  border-radius: 4px;
+}
+
+/* Pie de versión en Configuración */
+.version-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--panel-border);
+  font-size: 15px;
+  color: #555;
+  text-align: center;
+}
+
+.version-footer strong {
+  color: var(--text-dark);
+}
+
+.changelog-list {
+  list-style: none;
+  margin-top: 6px;
+  font-size: 14px;
+  text-align: left;
+  background: rgba(0,0,0,0.05);
+  padding: 6px 8px;
+  border-radius: 4px;
+}

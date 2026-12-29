@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sprout's Home</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Barra Superior de Estado -->
+    <header class="top-bar">
+      <div class="top-row">
+        <span id="ui-name-lvl" class="stat-mini">SPROUT Lv.1</span>
+        <div>
+          <span id="ui-coins" class="stat-mini">🪙 20</span>
+          <span id="ui-berries" class="stat-mini">🍓 3</span>
+        </div>
+      </div>
+      <div class="bars-grid">
+        <div class="bar-wrap">
+          <div id="ui-hp-text">HP 50/50</div>
+          <div class="bar-bg"><div id="ui-hp-bar" class="bar-fill bar-hp" style="width:100%"></div></div>
+        </div>
+        <div class="bar-wrap">
+          <div id="ui-hunger-text">Hambre 80%</div>
+          <div class="bar-bg"><div id="ui-hunger-bar" class="bar-fill bar-hunger" style="width:80%"></div></div>
+        </div>
+        <div class="bar-wrap">
+          <div id="ui-energy-text">Energía 100%</div>
+          <div class="bar-bg"><div id="ui-energy-bar" class="bar-fill bar-energy" style="width:100%"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Escenario Principal (La Base) -->
+    <section id="ui-screen" class="screen-area base-1">
+      <div id="ui-base-badge" class="base-badge">Base Nv.1: Campamento</div>
+      <div class="pet-stage">
+        <div id="ui-pet-sprite" class="pet-sprite" title="Toca para acariciar">🌱</div>
+        <div id="ui-pet-label" class="pet-label">Sprout • Bebé</div>
+      </div>
+    </section>
+
+    <!-- Navegación por Pestañas -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="care">Cuidar</button>
+      <button class="tab-btn" data-tab="stats">Stats</button>
+      <button class="tab-btn" data-tab="base">Base</button>
+      <button class="tab-btn" data-tab="config">Config</button>
+    </nav>
+
+    <!-- Pestaña: CUIDAR -->
+    <main id="tab-care" class="tab-content active">
+      <div class="btn-grid">
+        <button id="btn-feed" class="gba-btn">🍓 Alimentar</button>
+        <button id="btn-pet" class="gba-btn">💚 Acariciar</button>
+        <button id="btn-rest" class="gba-btn">💤 Descansar</button>
+        <button id="btn-buy-berry" class="gba-btn">🛒 Baya (10🪙)</button>
+      </div>
+    </main>
+
+    <!-- Pestaña: STATS -->
+    <section id="tab-stats" class="tab-content">
+      <div class="info-card">
+        <p><strong>Nivel:</strong> <span id="stat-lvl">1</span> / 50</p>
+        <p><strong>EXP:</strong> <span id="stat-exp">0 / 50</span></p>
+        <p><strong>Felicidad:</strong> <span id="stat-happy">80%</span></p>
+        <hr style="margin:6px 0; border:1px dashed #6e5849;">
+        <p><strong>ATK (Ataque):</strong> <span id="stat-atk">5</span></p>
+        <p><strong>DEF (Defensa):</strong> <span id="stat-def">5</span></p>
+        <p><strong>SPD (Velocidad):</strong> <span id="stat-spd">5</span></p>
+        <p style="margin-top:6px;"><strong>Jefes vencidos:</strong> <span id="stat-bosses">0</span> / 6</p>
+      </div>
+    </section>
+
+    <!-- Pestaña: BASE -->
+    <section id="tab-base" class="tab-content">
+      <div class="info-card">
+        <p><strong>Base actual:</strong> <span id="base-current-name">Campamento Inicial</span></p>
+        <p><strong>Buff activo:</strong> <span id="base-current-buff">Sin bonificación</span></p>
+      </div>
+      <div id="base-upgrade-card" class="info-card">
+        <p id="base-next-info">Siguiente mejora: ...</p>
+        <button id="btn-upgrade-base" class="gba-btn success full">Mejorar Base</button>
+      </div>
+    </section>
+
+    <!-- Pestaña: CONFIGURACIÓN (Backup, Test y Versión) -->
+    <section id="tab-config" class="tab-content">
+      <div class="btn-grid">
+        <button id="btn-export" class="gba-btn">📤 Copiar Backup</button>
+        <button id="btn-import" class="gba-btn">📥 Cargar Backup</button>
+        <button id="btn-load-test" class="gba-btn success">🧪 Perfil Test</button>
+        <button id="btn-reset" class="gba-btn danger">🗑️ Reiniciar</button>
+      </div>
+      <textarea id="backup-textarea" class="backup-area" placeholder="Aquí aparece tu código de backup para copiar o pegar..."></textarea>
+
+      <!-- Versión y últimos cambios -->
+      <div class="version-footer">
+        <strong id="ui-app-version">v1.0.0</strong>
+        <ul id="ui-changelog" class="changelog-list"></ul>
+      </div>
+    </section>
+
+    <!-- Cuadro de diálogo inferior -->
+    <footer id="ui-dialog" class="dialog-box">
+      ¡Bienvenido a Sprout's Home! Cuida a tu criatura para que crezca fuerte.
+    </footer>
+
+  </div>
+
+  <!-- Scripts en orden de dependencia -->
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Sprout's Home",
+  "short_name": "SproutHome",
+  "description": "Mascota virtual y RPG ligero estilo GBA.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1e2a38",
+  "theme_color": "#4e7a52",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
