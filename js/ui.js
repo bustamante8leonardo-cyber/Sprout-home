@@ -108,6 +108,11 @@ document.addEventListener("DOMContentLoaded", () => {
     renderUI();
   });
 
+  // Minijuegos
+  document.getElementById("btn-mg-berries").addEventListener("click", () => startMinigame("berries"));
+  document.getElementById("btn-mg-log").addEventListener("click", () => startMinigame("log"));
+  document.getElementById("btn-mg-close").addEventListener("click", () => finishMinigame(false));
+
   // Configuración: Backup, Test y Reinicio
   const backupBox = document.getElementById("backup-textarea");
 

@@ -2,8 +2,9 @@
 // DATOS GLOBALES Y CONFIGURACIÓN (v1.0.0)
 // ==========================================
 
-const APP_VERSION = "v1.0.0";
+const APP_VERSION = "v1.1.0";
 const CHANGELOG = [
+  "v1.1.0 (Minijuegos Lluvia de Bayas y Golpe al Tronco, subida de nivel y evolución automática)",
   "v1.0.0 (Iteración 1: núcleo de cuidado, barras de estado, base inicial, sistema de backup y perfil de test)"
 ];
 

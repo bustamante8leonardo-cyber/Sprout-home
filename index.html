@@ -49,6 +49,7 @@
     <!-- Navegación por Pestañas -->
     <nav class="tabs-nav">
       <button class="tab-btn active" data-tab="care">Cuidar</button>
+      <button class="tab-btn" data-tab="train">Entrenar</button>
       <button class="tab-btn" data-tab="stats">Stats</button>
       <button class="tab-btn" data-tab="base">Base</button>
       <button class="tab-btn" data-tab="config">Config</button>
@@ -63,6 +64,16 @@
         <button id="btn-buy-berry" class="gba-btn">🛒 Baya (10🪙)</button>
       </div>
     </main>
+
+    <!-- Pestaña: ENTRENAR -->
+    <section id="tab-train" class="tab-content">
+      <div class="btn-grid">
+        <button id="btn-mg-berries" class="gba-btn">🍓 Lluvia Bayas<br><small>(SPD • -15⚡)</small></button>
+        <button id="btn-mg-log" class="gba-btn">🪵 Golpe Tronco<br><small>(ATK • -15⚡)</small></button>
+        <button class="gba-btn" disabled style="opacity:0.55;">🪨 Guardia Rocas<br><small>(Próximamente)</small></button>
+        <button class="gba-btn" disabled style="opacity:0.55;">🫧 Baño y Cepillo<br><small>(Próximamente)</small></button>
+      </div>
+    </section>
 
     <!-- Pestaña: STATS -->
     <section id="tab-stats" class="tab-content">
@@ -112,11 +123,26 @@
       ¡Bienvenido a Sprout's Home! Cuida a tu criatura para que crezca fuerte.
     </footer>
 
+    <!-- Pantalla superpuesta de Minijuego -->
+    <div id="minigame-modal" class="mg-modal hidden">
+      <div class="mg-box">
+        <div class="mg-header">
+          <span id="mg-title">Minijuego</span>
+          <span id="mg-timer">⏱️ 30s</span>
+          <span id="mg-score">Pts: 0</span>
+        </div>
+        <canvas id="mg-canvas" width="300" height="320"></canvas>
+        <p id="mg-hint" class="mg-hint"></p>
+        <button id="btn-mg-close" class="gba-btn danger full">Salir</button>
+      </div>
+    </div>
+
   </div>
 
   <!-- Scripts en orden de dependencia -->
   <script src="js/data.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/minigames.js"><script>
   <script src="js/ui.js"></script>
 </body>
 </html>

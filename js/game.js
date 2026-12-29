@@ -134,6 +134,69 @@ function resetGame() {
   return "Partida reiniciada desde cero.";
 }
 
+// Sumar EXP, subir de nivel y revisar evolución (Nv.20 y Nv.40)
+function addExpAndCheckEvolution(expAmount) {
+  let extraMsg = "";
+  if (state.level >= 50) return extraMsg;
+
+  state.exp += expAmount;
+
+  while (state.exp >= state.expNext && state.level < 50) {
+    state.exp -= state.expNext;
+    state.level += 1;
+    state.maxHp += 4;
+    state.hp = clamp(state.hp + 4, 1, state.maxHp);
+    state.expNext = Math.round(50 + state.level * 15);
+    extraMsg += ` ¡Subió a Nv.${state.level}!`;
+
+    // Evolución Etapa 2 (Nivel 20) según el stat más alto
+    if (state.level >= 20 && state.species === "sprout") {
+      if (state.spd >= state.def && state.spd >= state.atk) {
+        state.species = "floracat";
+      } else if (state.def >= state.atk) {
+        state.species = "rootort";
+      } else {
+        state.species = "nightbud";
+      }
+      extraMsg += ` ✨ ¡EVOLUCIONÓ a ${EVOLUTIONS[state.species].name}!`;
+    }
+
+    // Evolución Etapa 3 (Nivel 40)
+    if (state.level >= 40) {
+      if (state.species === "floracat") state.species = "feliflora";
+      else if (state.species === "rootort") state.species = "terratank";
+      else if (state.species === "nightbud") state.species = "umbralux";
+      if (["feliflora", "terratank", "umbralux"].includes(state.species)) {
+        extraMsg += ` ✨ ¡EVOLUCIÓN FINAL: ${EVOLUTIONS[state.species].name}!`;
+      }
+    }
+  }
+
+  if (state.level >= 50) {
+    state.exp = 0;
+  }
+  return extraMsg;
+}
+
+// Aplicar recompensas al terminar un minijuego
+function applyMinigameReward(statType, score, bonusBerries) {
+  const buff = getBaseBuffs();
+  const statGain = Math.max(1, Math.floor(score / 4));
+  const coinsGain = Math.round((8 + score * 1.5) * buff.coinMult);
+  const expGain = Math.round((12 + score * 2) * buff.expMult);
+
+  state[statType] += statGain;
+  state.coins += coinsGain;
+  state.berries += bonusBerries;
+  state.happiness = clamp(state.happiness + 6, 0, 100);
+
+  const evoMsg = addExpAndCheckEvolution(expGain);
+  saveGame();
+
+  const berryTxt = bonusBerries > 0 ? `, +${bonusBerries} 🍓` : "";
+  return `Entrenamiento listo: +${statGain} ${statType.toUpperCase()}, +${expGain} EXP, +${coinsGain} 🪙${berryTxt}.${evoMsg}`;
+}
+
 // Bajar ligeramente hambre y energía con el paso del tiempo (cada 60 seg)
 setInterval(() => {
   state.hunger = clamp(state.hunger - 1, 0, 100);
